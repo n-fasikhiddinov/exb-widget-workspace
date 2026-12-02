@@ -8,5 +8,7 @@
   "mapScale": 0.94,
   "designVariant": "original",
   "rasterByRegion": true,
+  "pondCoverIncludeEmpty": true,
+  "pondTypeView": "tab",
   "ssoLogoutUrl": ""
 }
