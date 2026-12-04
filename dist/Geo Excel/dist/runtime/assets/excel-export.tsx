@@ -1,6 +1,6 @@
 import XlsxPopulate from 'xlsx-populate/browser/xlsx-populate'
 import {
-	uName, uType, downloadFile, type ExportRecords, type StatCell
+	uName, uType, type ExportRecords, type StatCell
 } from '../../config'
 
 export const DAILY_EXPORT = "Excel ( Кунлик )"
@@ -25,12 +25,14 @@ const toNumber = (value: any) => {
 
 const toArea = (value: any) => Math.round(toNumber(value) * 100) / 100
 
+export const getExportFileName = (name: string) => `Geologiya ${name}.xlsx`
+
 /**
- * Собирает и скачивает Excel.
- * Возвращает false, если выгружать нечего.
+ * Собирает Excel и возвращает готовый файл.
+ * Возвращает null, если выгружать нечего.
  */
-export const exportHandler = async (records: ExportRecords, name: string, availableIndex: number = -1): Promise<boolean> => {
-	if (!records || Object.keys(records).length === 0) return false
+export const exportHandler = async (records: ExportRecords, name: string, availableIndex: number = -1): Promise<Blob | null> => {
+	if (!records || Object.keys(records).length === 0) return null
 
 	const cDate = new Date()
 
@@ -179,7 +181,5 @@ export const exportHandler = async (records: ExportRecords, name: string, availa
 		})
 	}
 
-	const blob = await workbook.outputAsync()
-	downloadFile(blob, `Geologiya ${name}.xlsx`)
-	return true
+	return await workbook.outputAsync()
 }
