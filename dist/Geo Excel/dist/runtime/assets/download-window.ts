@@ -129,14 +129,9 @@ export const setDownloadDetails = (tab: Window, details: { [label: string]: stri
 	})
 }
 
-/** Открывает окно скачивания. Вернёт null, если браузер запретил всплывающие окна. */
+/** Открывает вкладку скачивания. Вернёт null, если браузер запретил всплывающие окна. */
 export const openDownloadWindow = (fileName: string, details: { [label: string]: string } = {}): Window | null => {
-	const width = 480
-	const height = 460
-	const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2))
-	const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2))
-
-	const tab = window.open('', '_blank', `popup=yes,width=${width},height=${height},left=${left},top=${top}`)
+	const tab = window.open('', '_blank')
 	if (!tab) return null
 
 	tab.document.open()
