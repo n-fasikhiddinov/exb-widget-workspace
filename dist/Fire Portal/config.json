@@ -9,7 +9,10 @@
       "inverted": false,
       "fields": [],
       "groups": [],
-      "users": []
+      "users": [],
+      "downloadEnabled": false,
+      "downloadGroups": [],
+      "downloadUsers": []
     }
   },
   "ssoLogoutUrl": ""
